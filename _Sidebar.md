@@ -1,27 +1,27 @@
 ### skills-hub
 
 - [Home](Home)
-- [[Getting Started]]
+- [Getting Started](Getting-Started)
 
 ### Concepts
 
-- [[Concepts Paper Layer|Paper Layer]]
-- [[Concepts Technique Layer|Technique Layer]]
-- [[Concepts Skill vs Knowledge|Skill vs Knowledge]]
-- [[Concepts Categories|Categories]]
-- [[Concepts Frontmatter Spec|Frontmatter Spec]]
+- [Paper Layer](Concepts-Paper-Layer)
+- [Technique Layer](Concepts-Technique-Layer)
+- [Skill vs Knowledge](Concepts-Skill-vs-Knowledge)
+- [Categories](Concepts-Categories)
+- [Frontmatter Spec](Concepts-Frontmatter-Spec)
 
 ### Workflows
 
-- [[Workflows Authoring Papers|Authoring Papers]]
-- [[Workflows Authoring Techniques|Authoring Techniques]]
-- [[Workflows Extraction|Extraction]]
-- [[Workflows Publishing|Publishing]]
-- [[Workflows Importing External|Importing External]]
-- [[Workflows Maintenance|Maintenance]]
+- [Authoring Papers](Workflows-Authoring-Papers)
+- [Authoring Techniques](Workflows-Authoring-Techniques)
+- [Extraction](Workflows-Extraction)
+- [Publishing](Workflows-Publishing)
+- [Importing External](Workflows-Importing-External)
+- [Maintenance](Workflows-Maintenance)
 
 ### Reference
 
-- [[Slash Commands]]
-- [[FAQ]]
-- [[Contributing]]
+- [Slash Commands](Slash-Commands)
+- [FAQ](FAQ)
+- [Contributing](Contributing)
