@@ -1,6 +1,8 @@
 # Skill vs Knowledge
 
-The hub stores **two kinds** of reusable artifact. They share machinery (frontmatter, categories, git) but solve different problems.
+The hub's **two atomic layers**. Skills and knowledge are the foundation that [[Concepts Technique Layer|techniques]] compose and [[Concepts Paper Layer|papers]] examine. They share machinery (frontmatter, categories, git) but solve different problems at the atomic level.
+
+> Looking for the higher-level layers? See [[Concepts Technique Layer]] (composition recipes that reference 2+ atoms) and [[Concepts Paper Layer]] (hypothesis-driven analyses that close their own loops via experiments).
 
 ## Skill — "how to do X"
 
@@ -55,5 +57,7 @@ linked_knowledge:
 
 ## See also
 
+- [[Concepts Technique Layer]] — composition recipes built on top of skills + knowledge
+- [[Concepts Paper Layer]] — hypothesis-driven analyses that examine the corpus and close their own loops
 - [[Concepts Frontmatter Spec]] — exact schema for both kinds
 - [[Workflows Extraction]] — how to mine a project for both skills and knowledge in one pass

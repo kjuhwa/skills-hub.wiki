@@ -1,40 +1,55 @@
 # skills-hub Wiki
 
-Welcome. This wiki is the **user manual** for skills-hub — a skill & knowledge registry for Claude Code.
+Welcome. This wiki is the **user manual** for skills-hub — a 4-tier knowledge stack for Claude Code.
 
 The [README](https://github.com/kjuhwa/skills-hub) is the 30-second pitch. This wiki is where you come when you actually want to do something.
 
 ## What is skills-hub?
 
-A versioned, category-separated catalog of reusable **skills** (procedures Claude can execute) and **knowledge** (facts, decisions, pitfalls) — installable into any project's `~/.claude/` with slash commands.
+A versioned, schema-validated catalog spanning four layers:
 
-- 217 skills across 19 canonical categories
-- Round-trip workflow: **extract** from your projects → **review** → **publish** back to the hub
-- Works with vanilla [Claude Code](https://github.com/anthropics/claude-code); integrates deeper with [oh-my-claudecode (OMC)](https://github.com/Yeachan-Heo/oh-my-claudecode)
+| Layer | What it is | Count |
+|---|---|---|
+| **`paper/`** | Hypothesis-driven argument with experiments and outcomes (the **exploration axis**) | 15 |
+| **`technique/`** | Composition recipe — references 2+ atoms, never copies (the **enforcement axis**) | 17 |
+| **`skill/`** | Atomic, executable procedure (recipe with triggers) | 1,105 |
+| **`knowledge/`** | Atomic, non-executable fact / decision / pitfall | 894 |
+| **`example/`** | Ready-to-install reference projects | 29 |
+
+The atoms (`skill` + `knowledge`) are the **foundation**. Techniques compose them into reusable patterns. Papers examine the corpus, propose downstream builds, and — for `type: hypothesis` — close the loop with experiments that can refute or refine their own premise.
+
+Round-trip workflow: **extract** from your projects → **review** → **publish** back to the hub. Works with vanilla [Claude Code](https://github.com/anthropics/claude-code); integrates deeper with [oh-my-claudecode (OMC)](https://github.com/Yeachan-Heo/oh-my-claudecode).
 
 ## Quick paths
 
 | If you want to… | Start here |
 |---|---|
 | Install skills-hub in your environment | [[Getting Started]] |
-| Understand the skill ↔ knowledge distinction | [[Concepts Skill vs Knowledge]] |
+| Understand the four-layer model | [[Concepts Skill vs Knowledge]] |
+| Author a composition recipe | [[Concepts Technique Layer]] · [[Workflows Authoring Techniques]] |
+| Run a hypothesis through to outcomes | [[Concepts Paper Layer]] · [[Workflows Authoring Papers]] |
 | See every slash command at a glance | [[Slash Commands]] |
-| Extract skills from a project you just finished | [[Workflows Extraction]] |
+| Extract patterns from a project you just finished | [[Workflows Extraction]] |
 | Publish drafts back to the hub | [[Workflows Publishing]] |
 | Troubleshoot | [[FAQ]] |
-| Contribute a new skill/category | [[Contributing]] |
+| Contribute a new skill / category | [[Contributing]] |
 
 ## Design principles
 
-- **Progressive disclosure** — SKILL.md frontmatter is terse; body is opt-in detail.
+- **Two axes, four layers** — the enforcement axis (atoms → techniques) holds patterns that pass/fail a structural lint; the exploration axis (papers) holds hypotheses that close their own loops via experiments. Each layer has a distinct schema gate; none is allowed to substantively validate another's content.
+- **Composition over absorption** — `/hub-merge` *absorbs* atoms when they're true duplicates. `technique/` *references* atoms when they still have independent lives. Pick the right tool.
+- **Premise-first authoring** — papers cannot start without a non-empty `if/then`. The compose flow refuses any other field collection until the premise is in place.
+- **Closing loops is the point** — for `type: hypothesis` papers, `status: implemented` requires at least one completed experiment with a non-null `result` and `supports_premise`. The schema watches itself: ≥ 5 papers with ≥ 60 % empty experiments + outcomes triggers a layer-retraction signal.
+- **Progressive disclosure** — frontmatter is terse and machine-readable; body sections are opt-in detail. Long `role:` prose lives in optional `note:` fields and gets rendered in body sections automatically.
 - **Canonical categories** — curated list (`CATEGORIES.md`) over free-form tags. Tags handle the long tail.
-- **Two kinds of memory** — skills are "how to do X", knowledge is "what we learned about X". They link, but they're distinct.
 - **Review gates** — every extraction lands as a **draft**. Nothing enters the hub without a PR.
-- **Reindex is a chore, not a feature** — `index.json` is auto-rebuilt by `/skills_cleanup --reindex`; don't hand-edit.
+- **Reindex is a chore, not a feature** — `index.json` is auto-rebuilt by post-merge / post-commit / post-checkout git hooks; don't hand-edit.
 
 ## Status
 
-Last rebuild: **2026-04-15** · 217 skills · 194 knowledge entries
+Last refresh: **2026-04-25** · 1,105 skills · 894 knowledge entries · 17 techniques · 15 papers · 29 examples
+
+The paper layer has shipped its first **closed loop** (`paper/workflow/parallel-dispatch-breakeven-point` — premise partially refuted by its own experiment, paper rewrote itself, produced a new knowledge entry). The §11 retraction signal has not fired.
 
 ---
 _Edit these pages directly via GitHub's wiki UI, or clone `skills-hub.wiki.git` and push._
