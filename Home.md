@@ -18,6 +18,33 @@ A versioned, schema-validated catalog spanning four layers:
 
 The atoms (`skill` + `knowledge`) are the **foundation**. Techniques compose them into reusable patterns. Papers examine the corpus, propose downstream builds, and — for `type: hypothesis` — close the loop with experiments that can refute or refine their own premise.
 
+```mermaid
+graph TB
+  subgraph exploration["exploration axis (loop-closing)"]
+    direction LR
+    P[("📄 paper<br/>premise → experiment → outcomes")]
+  end
+  subgraph enforcement["enforcement axis (pass/fail lint)"]
+    direction LR
+    T(["🔗 technique<br/>composes 2+ atoms"])
+    subgraph atoms["atoms"]
+      direction LR
+      S[/"⚡ skill"/]
+      K[/"💡 knowledge"/]
+    end
+  end
+  E[(["🧪 example"])]
+  P -.examines.-> T
+  P -.examines.-> S
+  P -.examines.-> K
+  P -.examines.-> P
+  T --composes--> S
+  T --composes--> K
+  P --proposed_builds--> E
+```
+
+The **live citation graph** is auto-generated from `citations.json` and committed to the repo at [`docs/citation-graph.mmd`](https://github.com/kjuhwa/skills-hub/blob/main/docs/citation-graph.mmd). It currently spans 15 papers · 17 techniques · 54 cited atoms; implemented papers are solid-blue, drafts are dashed. View it rendered by GitHub at [the raw .mmd file](https://github.com/kjuhwa/skills-hub/blob/main/docs/citation-graph.mmd) (GitHub auto-renders Mermaid in `.mmd` files since 2022).
+
 Round-trip workflow: **extract** from your projects → **review** → **publish** back to the hub. Works with vanilla [Claude Code](https://github.com/anthropics/claude-code); integrates deeper with [oh-my-claudecode (OMC)](https://github.com/Yeachan-Heo/oh-my-claudecode).
 
 ## Quick paths
@@ -49,7 +76,12 @@ Round-trip workflow: **extract** from your projects → **review** → **publish
 
 Last refresh: **2026-04-25** · 1,105 skills · 894 knowledge entries · 17 techniques · 15 papers · 29 examples
 
-The paper layer has shipped its first **closed loop** (`paper/workflow/parallel-dispatch-breakeven-point` — premise partially refuted by its own experiment, paper rewrote itself, produced a new knowledge entry). The §11 retraction signal has not fired.
+The paper layer has now shipped **two closed loops**:
+
+1. `paper/workflow/parallel-dispatch-breakeven-point` — premise partially refuted by its own experiment, paper rewrote itself, produced a new knowledge entry
+2. `paper/arch/technique-layer-roi-after-100-pilots` — power-law citation hypothesis empirically supported (11.8% techniques cited 2+ times at N=17, predicted ≤20%); long-tail finding generalized to atom layer (97.3% orphan at N=2000)
+
+§11 retraction signal: 2/15 implemented + 13 draft → empty-loop ratio well under the 60% threshold. Citation density: 54 of 2000 atoms cited (2.7%) — the long-tail prediction holds at scale.
 
 ---
 _Edit these pages directly via GitHub's wiki UI, or clone `skills-hub.wiki.git` and push._
