@@ -170,6 +170,39 @@ These are reviewer judgments, not lint checks. Forcing them through the verifier
 
 ---
 
+## Body structure — IMRaD (v0.2.2)
+
+The frontmatter is the structured surface. The **body** adopts the international scientific-paper convention so closed-loop papers stay portable to preprint venues (arXiv, OpenReview, workshop submissions) and read like research notes rather than blog posts.
+
+| `type` | Required body sections |
+|---|---|
+| `hypothesis` | Introduction, Methods, Results, Discussion |
+| `survey` | Introduction, Discussion |
+| `position` | Introduction, Discussion |
+
+Methods and Results apply only to `hypothesis` papers. While `status ∈ {draft, reviewed}`, Methods may carry the *planned* design and Results may say `(pending)`. Once `status: implemented`, both must be substantive (advisory length ≥ 80 chars).
+
+The auto-injected `## References (examines)` and `## Build dependencies` block lands just before `## Provenance` in IMRaD bodies (managed by `_inject_references_section.py`). Compliance is **advisory** — `_audit_paper_imrad.py` flags non-compliant papers in `precheck.py` output, but the structural verifier `/hub-paper-verify` itself stays substance-blind.
+
+Migration from the legacy 8-heading body (Premise / Background / Perspectives / External Context / Proposed Builds / Open Questions / Limitations / Provenance) is incremental — each closed-loop paper is a candidate for IMRaD migration when reviewed.
+
+### Optional `preprint/` directory
+
+A paper may carry a venue-ready LaTeX render alongside `PAPER.md`:
+
+```
+paper/<category>/<slug>/
+  PAPER.md             # source of truth — frontmatter + IMRaD body
+  preprint/            # optional, venue-ready render
+    paper.tex          # arXiv-compatible LaTeX (article class)
+    references.bib     # BibTeX, populates as external_refs[] grows
+    build.sh           # pdflatex + bibtex pipeline
+    README.md          # source-of-truth contract documented
+    .gitignore         # paper.pdf + aux files excluded
+```
+
+The preprint is **hand-mirrored** from the IMRaD body — frontmatter remains canonical, and the preprint must be updated alongside body changes. The first preprint package lives at `paper/workflow/parallel-dispatch-breakeven-point/preprint/`. Future closed-loop papers can follow the same pattern.
+
 ## The non-triviality gate (rule 13)
 
 When a paper proposes a downstream build, the build must depend on **something more than the paper's own examines list**. If `proposed_builds[].requires[]` is:
